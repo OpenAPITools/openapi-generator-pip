@@ -117,9 +117,6 @@ def publish(*, dryrun: bool = False) -> None:
     pytest_path = get_path("pytest")
     uv_path = get_path("uv")
 
-    testpypi_api_token = os.environ["TESTPYPI_API_TOKEN"]
-    pypi_api_token = os.environ["PYPI_API_TOKEN"]
-
     unpublished_versions = natsorted(get_available_versions() - get_published_versions())
 
     if len(unpublished_versions) == 0:
@@ -149,8 +146,8 @@ def publish(*, dryrun: bool = False) -> None:
                 "publish",
                 "--publish-url",
                 "https://test.pypi.org/legacy/",
-                "--token",
-                testpypi_api_token,
+                "--trusted-publishing",
+                "always",
                 "-v",
             ],
         )
@@ -160,8 +157,8 @@ def publish(*, dryrun: bool = False) -> None:
             [
                 uv_path,
                 "publish",
-                "--token",
-                pypi_api_token,
+                "--trusted-publishing",
+                "always",
                 "-v",
             ],
         )

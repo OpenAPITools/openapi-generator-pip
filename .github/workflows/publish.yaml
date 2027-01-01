@@ -1,9 +1,5 @@
 name: Release Package
 
-# need to setup:
-# secrets.PYPI_API_TOKEN (See: https://pypi.org/help/#apitoken)
-# secrets.TESTPYPI_API_TOKEN (See: https://test.pypi.org/help/#apitoken)
-
 on:
   schedule:
   - cron: 0 0 * * *
@@ -12,6 +8,10 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
@@ -19,6 +19,3 @@ jobs:
         install_args: java uv
     - name: Publish package
       run: mise run publish
-      env:
-        TESTPYPI_API_TOKEN: ${{ secrets.TESTPYPI_API_TOKEN }}
-        PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
